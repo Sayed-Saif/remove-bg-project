@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Background Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="card">
+            <h2>✨ Remove Image Background</h2>
+            <p>Upload your photo and see the background removed!</p>
+
+            <form id="uploadForm">
+                <label class="file-input-label">
+                    <input type="file" id="imageInput" accept="image/*" required>
+                    <span><i class="fa-solid fa-file-upload"></i> Choose an Image</span>
+                </label>
+                <p id="fileName">No file selected</p>
+
+                <!-- Preview image with scanner bar -->
+                <div id="previewWrapper" class="preview-wrapper hidden">
+                    <img id="previewImg" src="" alt="Preview">
+                    <div class="scanner-bar"></div>
+                </div>
+
+                <button type="submit"><i class="fa-solid fa-wand-magic-sparkles"></i> Remove Background</button>
+            </form>
+
+            <!-- Result container: preview + generated image -->
+            <div id="result" class="result-container">
+                <div class="image-box">
+                    <p>Preview</p>
+                    <img id="previewFinal" src="" alt="Preview">
+                </div>
+                <div class="image-box">
+                    <p>No Background</p>
+                    <img id="generatedImg" class="reveal-img" style="clip-path: inset(100% 0 0 0);" alt="No BG">
+                    <a id="downloadBtn" href="#" download="no-bg.png" class="download-btn">
+                        <i class="fa-solid fa-download"></i> Download
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
